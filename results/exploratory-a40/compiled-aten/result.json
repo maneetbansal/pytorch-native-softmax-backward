@@ -1,0 +1,38 @@
+{
+  "torch_version": "2.16.0+cu132",
+  "torch_git_version": "3136e671b6655d0fc6b0ac390914ce030fdb473c",
+  "cuda_version": "13.2",
+  "implementation": "compiled-aten",
+  "triton_version": "3.9.0",
+  "gpu": "NVIDIA A40",
+  "operator_schema": "aten::_softmax_backward_data(Tensor grad_output, Tensor output, int dim, ScalarType input_dtype) -> Tensor",
+  "shape": [
+    32768,
+    1024
+  ],
+  "dtype": "torch.bfloat16",
+  "seed": 42,
+  "warmup": 10,
+  "iterations_per_repeat": 30,
+  "latency_repeats_ms": [
+    0.3570602734883626,
+    0.35617173512776695,
+    0.35542399088541665,
+    0.35562667846679685,
+    0.35533971786499025
+  ],
+  "median_latency_ms": 0.35562667846679685,
+  "peak_extra_memory_bytes": 67108864,
+  "peak_extra_memory_mib": 64.0,
+  "output_memory_mib": 64.0,
+  "rmse_vs_fp64": 2.650038341912011e-06,
+  "max_abs_error_vs_fp64": 0.0004322110144983071,
+  "max_abs_error_vs_rounded_fp64": 6.103515625e-05,
+  "kernel_count": 1,
+  "kernels": [
+    {
+      "name": "triton_per_fused__softmax_backward_data_0",
+      "duration_us": 351.04
+    }
+  ]
+}

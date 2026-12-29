@@ -1,0 +1,16 @@
+Python 3.12.3
+name, driver_version, memory.total [MiB]
+NVIDIA A40, 595.112.07, 46068 MiB
+PyTorch: 2.16.0+cu132
+PyTorch Git SHA: 3136e671b6655d0fc6b0ac390914ce030fdb473c
+CUDA: 13.2
+Triton: 3.9.0
+CUDA available: True
+GPU: NVIDIA A40
+Compute capability: (8, 6)
+BF16 supported: True
+Operator: aten::_softmax_backward_data(Tensor grad_output, Tensor output, int dim, ScalarType input_dtype) -> Tensor
+1f688e52d0690b804247d4ebcd8d8ef4d743023078e2b97401f9e93b6b599452  bench_backward.py
+b1e30925e5e0ea2c2dd4e6ee2078e6a53e7c46529f30a589d586dd175a9b6741  triton_backward.py
+NumPy: 2.6.0
+TRITON_DEFAULT_FP_FUSION=<unset>
