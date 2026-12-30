@@ -1,0 +1,42 @@
+{
+  "torch_version": "2.17.0a0+git676ce37",
+  "torch_git_version": "676ce37b43b870616f429fa51961dc1957d452b0",
+  "cuda_version": "13.2",
+  "implementation": "native",
+  "triton_version": null,
+  "gpu": "NVIDIA A40",
+  "operator_schema": "aten::_softmax_backward_data(Tensor grad_output, Tensor output, int dim, ScalarType input_dtype) -> Tensor",
+  "shape": [
+    32768,
+    1024
+  ],
+  "dtype": "torch.bfloat16",
+  "seed": 42,
+  "warmup": 10,
+  "iterations_per_repeat": 30,
+  "latency_repeats_ms": [
+    0.6215754826863606,
+    0.6208554585774739,
+    0.6203274408976237,
+    0.6202506383260091,
+    0.6202538808186849
+  ],
+  "median_latency_ms": 0.6203274408976237,
+  "peak_extra_memory_bytes": 134217728,
+  "peak_extra_memory_mib": 128.0,
+  "output_memory_mib": 64.0,
+  "rmse_vs_fp64": 3.742417512500472e-06,
+  "max_abs_error_vs_fp64": 0.000689663685795594,
+  "max_abs_error_vs_rounded_fp64": 0.0009765625,
+  "kernel_count": 2,
+  "kernels": [
+    {
+      "name": "void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 3ul>, false>(int, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 3ul>)",
+      "duration_us": 310.721
+    },
+    {
+      "name": "void (anonymous namespace)::softmax_warp_backward<c10::BFloat16, c10::BFloat16, float, 10, false, false, 32>(c10::BFloat16*, c10::BFloat16 const*, c10::BFloat16 const*, int, int, int, bool const*)",
+      "duration_us": 308.386
+    }
+  ]
+}

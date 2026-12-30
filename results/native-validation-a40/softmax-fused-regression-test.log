@@ -1,0 +1,12 @@
+/workspace/native-validation/pytorch/torch/testing/_internal/common_cuda.py:66: UserWarning: PyTorch was compiled without cuDNN/MIOpen support. To use cuDNN/MIOpen, rebuild PyTorch making sure the library is visible to the build system.
+  TEST_CUDNN = LazyVal(lambda: TEST_CUDA and torch.backends.cudnn.is_acceptable(torch.tensor(1., device=CUDA_DEVICE)))
+/workspace/native-validation/pytorch/torch/testing/_internal/common_device_type.py:947: UserWarning: PyTorch was compiled without cuDNN/MIOpen support. To use cuDNN/MIOpen, rebuild PyTorch making sure the library is visible to the build system.
+  cls.no_cudnn = not torch.backends.cudnn.is_acceptable(t)
+/workspace/native-validation/pytorch/torch/testing/_internal/common_device_type.py:947: UserWarning: PyTorch was compiled without cuDNN/MIOpen support. To use cuDNN/MIOpen, rebuild PyTorch making sure the library is visible to the build system.
+  cls.no_cudnn = not torch.backends.cudnn.is_acceptable(t)
+test_softmax_backward_bfloat16_fused_product_cuda (__main__.TestNNDeviceTypeCUDA.test_softmax_backward_bfloat16_fused_product_cuda) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.198s
+
+OK

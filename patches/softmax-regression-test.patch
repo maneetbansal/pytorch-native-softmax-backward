@@ -1,0 +1,65 @@
+diff --git a/test/test_nn.py b/test/test_nn.py
+index 967f2516..3ab71ec9 100644
+--- a/test/test_nn.py
++++ b/test/test_nn.py
+@@ -51,7 +51,7 @@ from torch.testing._internal.common_nn import NNTestCase, NewModuleTest, Criteri
+     module_tests, criterion_tests, loss_reference_fns, _create_basic_net, \
+     ctcloss_reference, get_new_module_tests, single_batch_reference_fn, _test_bfloat16_ops, _test_module_empty_input
+ from torch.testing._internal.common_device_type import dtypesIfMPS, instantiate_device_type_tests, dtypes, \
+-    dtypesIfCUDA, precisionOverride, onlyAccelerator, \
++    dtypesIfCUDA, precisionOverride, onlyAccelerator, onlyCUDA, \
+     skipCUDAIf, skipCUDAIfMiopen, skipCUDAIfNoCudnn, skipCUDAIfNotRocm, largeMPSBufferTest, skipMPS, \
+     skipXPU, deviceCountAtLeast, largeTensorTest, expectedFailure, expectedFailureMeta, \
+     expectedFailureMPS, expectedFailureXPU, skipMeta, skipCUDAIfNoSparseGeneric, toleranceOverride, tol
+@@ -13247,6 +13247,51 @@ class TestNNDeviceType(NNTestCase):
+             _test_bfloat16_ops(self, torch.nn.Softmax(dim=dim), device, inp_dims=(16, 33, 15, 16), prec=0.05, scale_factor=1000.0)
+ 
+ 
++    @onlyCUDA
++    def test_softmax_backward_bfloat16_fused_product(self, device):
++        if torch.version.hip is not None:
++            self.skipTest("Fused BF16 backward is CUDA-only")
++
++        def check(g, y, dim):
++            g64 = g.double()
++            y64 = y.double()
++            expected = y64 * (g64 - (g64 * y64).sum(dim=dim, keepdim=True))
++
++            actual = torch._softmax_backward_data(g, y, dim, g.dtype)
++
++            self.assertEqual(actual, expected.to(g.dtype), atol=0, rtol=0)
++
++        # Check intermediate precision and persistent-kernel boundaries.
++        for width in (2, 33, 513, 1024):
++            y = torch.zeros((3, width), device=device, dtype=torch.bfloat16)
++            y[:, 0] = 0.375
++            y[:, -1] = 0.625
++
++            g = torch.ones_like(y)
++            g[:, 0] = 1.0078125
++            g[1].neg_()
++            g[2].mul_(2)
++
++            check(g, y, -1)
++            check(g, y, 1)
++
++        # Representative fallback cases with exactly representable results.
++        g = torch.tensor(
++            [[1, 3], [2, 6], [4, 12]],
++            device=device,
++            dtype=torch.bfloat16,
++        )
++        y = torch.tensor(
++            [[0.5, 0.5], [0.25, 0.75], [0.75, 0.25]],
++            device=device,
++            dtype=torch.bfloat16,
++        )
++
++        check(g.t().contiguous().t(), y, -1)
++        check(g, y.t().contiguous().t(), -1)
++        check(g.t().contiguous(), y.t().contiguous(), 0)
++        check(torch._neg_view(g), y, -1)
++
+     def test_nll_loss_1d_input_1d_target_invalid_size(self, device):
+         x = torch.randn(10, device=device)
+         t = torch.randint(0, 10, (3,), dtype=torch.int64, device=device)

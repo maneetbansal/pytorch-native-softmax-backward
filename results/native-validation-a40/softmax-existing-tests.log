@@ -1,0 +1,18 @@
+/workspace/native-validation/pytorch/torch/testing/_internal/common_cuda.py:66: UserWarning: PyTorch was compiled without cuDNN/MIOpen support. To use cuDNN/MIOpen, rebuild PyTorch making sure the library is visible to the build system.
+  TEST_CUDNN = LazyVal(lambda: TEST_CUDA and torch.backends.cudnn.is_acceptable(torch.tensor(1., device=CUDA_DEVICE)))
+/workspace/native-validation/pytorch/torch/testing/_internal/common_device_type.py:947: UserWarning: PyTorch was compiled without cuDNN/MIOpen support. To use cuDNN/MIOpen, rebuild PyTorch making sure the library is visible to the build system.
+  cls.no_cudnn = not torch.backends.cudnn.is_acceptable(t)
+/workspace/native-validation/pytorch/torch/testing/_internal/common_device_type.py:947: UserWarning: PyTorch was compiled without cuDNN/MIOpen support. To use cuDNN/MIOpen, rebuild PyTorch making sure the library is visible to the build system.
+  cls.no_cudnn = not torch.backends.cudnn.is_acceptable(t)
+test_masked_softmax_grad_cuda (__main__.TestNNDeviceTypeCUDA.test_masked_softmax_grad_cuda) ... ok
+test_softmax_bfloat16_cuda (__main__.TestNNDeviceTypeCUDA.test_softmax_bfloat16_cuda) ... ok
+test_softmax_cuda_float16 (__main__.TestNNDeviceTypeCUDA.test_softmax_cuda_float16) ... ok
+test_softmax_cuda_float32 (__main__.TestNNDeviceTypeCUDA.test_softmax_cuda_float32) ... ok
+test_softmax_results_cuda_bfloat16 (__main__.TestNNDeviceTypeCUDA.test_softmax_results_cuda_bfloat16) ... ok
+test_softmax_results_cuda_float16 (__main__.TestNNDeviceTypeCUDA.test_softmax_results_cuda_float16) ... ok
+test_softmax_results_cuda_float32 (__main__.TestNNDeviceTypeCUDA.test_softmax_results_cuda_float32) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 11.856s
+
+OK
